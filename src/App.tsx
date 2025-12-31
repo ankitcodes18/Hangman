@@ -1,14 +1,16 @@
 import { useState } from "react";
-import "./App.css";
+
 import words from "./wordList.json";
 function App() {
-  const [wordToGuess, setWordToGuess] = useState(() => {
-    return words[Math.floor(Math.random() * words.length)];
+  const [wordToGuess] = useState(()=>{
+    return words[Math.floor((Math.random()*words.length))]
   });
+  
   const [guessedLetters, setGuessedLetters] = useState<string[]>([]);
   const [wrongMoves , setWrongMoves] = useState(0);
   const letters: string[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
   
+
 
   function handleClick(letter: string): void {
     console.log(letter);
